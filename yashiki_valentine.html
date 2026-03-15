@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Yashiki ❤️</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+margin:0;
+font-family: 'Arial';
+background: linear-gradient(135deg,#ff758c,#ff7eb3);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+color:white;
+overflow:hidden;
+}
+
+#story{
+font-size:28px;
+max-width:650px;
+line-height:1.6;
+padding:20px;
+}
+
+button{
+padding:14px 30px;
+font-size:20px;
+margin-top:25px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+}
+
+#next{
+background:#ff0055;
+color:white;
+}
+
+#yes{
+background:#ff0055;
+color:white;
+}
+
+#no{
+background:white;
+color:black;
+}
+
+.heart{
+position:absolute;
+font-size:24px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-900px);opacity:0;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="story">One random day... someone met a girl named Yashiki ❤️</div>
+
+<button id="next" onclick="nextStory()">Next ➜</button>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+</audio>
+
+<script>
+
+let step=0;
+
+let story=[
+
+"One random day... someone met a girl named Yashiki ❤️",
+
+"At first she was just another person in the world...",
+
+"But slowly she became the most special person 😊",
+
+"Her smile could make even the worst day feel better ☀️",
+
+"Without even realizing it... she became the reason for many smiles",
+
+"And then one day he realized something important...",
+
+"Life feels much more beautiful with Yashiki in it 💖",
+
+"So today he gathered all his courage to ask something..."
+
+];
+
+function nextStory(){
+
+step++;
+
+if(step < story.length){
+
+document.getElementById("story").innerText = story[step];
+
+}
+
+else{
+
+document.body.innerHTML = `
+<h1>Yashiki ❤️</h1>
+<h2>Will you be my Valentine? 💌</h2>
+
+<button id="yes" onclick="yes()">Yes 😍</button>
+<button id="no" onmouseover="move()">No 😅</button>
+`;
+
+}
+
+}
+
+function yes(){
+
+document.body.innerHTML = `
+<h1>Yashiki ❤️</h1>
+
+<h2>You just made my world brighter ✨</h2>
+
+<p style="font-size:22px;max-width:600px;line-height:1.6">
+
+From the moment you came into my life,  
+things started feeling a little more special.  
+
+Your smile, your presence, your energy…  
+everything about you makes the world better.  
+
+So this is just the beginning of many smiles together 💖
+
+</p>
+
+<h2>Happy Valentine's Day ❤️</h2>
+`;
+
+}
+
+function move(){
+
+let button=document.getElementById("no");
+
+let x=Math.random()*window.innerWidth;
+let y=Math.random()*window.innerHeight;
+
+button.style.position="absolute";
+button.style.left=x+"px";
+button.style.top=y+"px";
+
+}
+
+function hearts(){
+
+let heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*20+20)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+}
+
+setInterval(hearts,300);
+
+</script>
+
+</body>
+
+</html>
